@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tamil Handwritten OCR Evaluation System</title>
+
+<style>
+
+body{
+font-family: Arial, Helvetica, sans-serif;
+background:#f5f7fb;
+margin:0;
+padding:0;
+}
+
+header{
+background:#1e3c72;
+color:white;
+padding:20px;
+text-align:center;
+font-size:26px;
+font-weight:bold;
+}
+
+.container{
+width:90%;
+margin:auto;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:25px;
+border-radius:10px;
+box-shadow:0px 4px 12px rgba(0,0,0,0.1);
+}
+
+.card h2{
+margin-top:0;
+color:#1e3c72;
+}
+
+.upload-box{
+text-align:center;
+padding:30px;
+border:2px dashed #ccc;
+border-radius:10px;
+}
+
+button{
+background:#1e3c72;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#16305c;
+}
+
+.image-preview{
+text-align:center;
+margin-top:15px;
+}
+
+.image-preview img{
+max-width:300px;
+border-radius:8px;
+}
+
+.result-box{
+background:#f0f3fa;
+padding:15px;
+border-radius:6px;
+}
+
+.footer{
+text-align:center;
+padding:20px;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+Tamil Handwritten OCR & Automated Answer Evaluation System
+</header>
+
+<div class="container">
+
+<!-- Upload Section -->
+<div class="card">
+<h2>Upload Handwritten Answer</h2>
+
+<form method="POST" enctype="multipart/form-data">
+
+<div class="upload-box">
+
+<input type="file" name="image" required>
+
+<br><br>
+
+<label><b>Key Answer</b></label><br>
+<textarea id="key_answer" name="key_answer" rows="3" cols="60" required></textarea>
+
+<br><br>
+
+<label><b>Rubrics</b></label><br>
+<textarea id="rubrics" name="rubrics" rows="5" cols="60" required></textarea>
+
+<br><br>
+
+<button type="submit">Extract OCR</button>
+
+</div>
+
+</form>
+
+{% if image_filename %}
+<div class="image-preview">
+<h3>Uploaded Image</h3>
+<img src="{{ url_for('uploaded_file', filename=image_filename) }}">
+</div>
+{% endif %}
+
+</div>
+
+
+<!-- OCR Result -->
+<div class="card">
+<h2>Extracted Text (OCR Output)</h2>
+
+<div class="result-box" id="ocr_text">
+{{ extracted_text }}
+</div>
+
+</div>
+
+
+<!-- Evaluation -->
+<div class="card">
+
+<h2>AI Evaluation</h2>
+
+<button onclick="evaluateAnswer()">Evaluate Answer</button>
+
+<br><br>
+
+<pre id="evaluation_result"></pre>
+
+</div>
+
+</div>
+
+<div class="footer">
+AI Powered Tamil OCR Evaluation System
+</div>
+
+
+<script src="https://js.puter.com/v2/"></script>
+
+<script>
+
+async function evaluateAnswer() {
+
+let studentAnswer = document.getElementById("ocr_text").innerText
+let keyAnswer = document.getElementById("key_answer").value
+let rubrics = document.getElementById("rubrics").value
+
+let prompt = `
+You are an academic evaluation system for Tamil exam answers.
+
+Key Answer:
+${keyAnswer}
+
+Student Answer:
+${studentAnswer}
+
+Rubrics:
+${rubrics}
+
+Check:
+1. Correctness
+2. Meaning similarity
+3. Spelling mistakes
+4. Rubric based marks
+
+Return result as a table:
+
+| Criteria | Max Marks | Marks Awarded | Explanation |
+
+Also provide:
+
+Total Marks
+Overall Justification
+Maintain the alignment of the table and formatting in the response and ensure that the contents(justifications) would be within the table box.
+The text must be droped to next line if it exceeds the table width.
+`
+
+let result = await puter.ai.chat(prompt)
+
+document.getElementById("evaluation_result").innerText = result.message.content
+
+}
+
+</script>
+
+</body>
+</html>

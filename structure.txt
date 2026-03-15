@@ -1,0 +1,19 @@
+Tamil_Handwritten_OCR/
+│
+├── data/
+│   ├── input_images/
+│   └── ground_truth/
+│
+├── ocr/
+│   ├── preprocessing/
+│   ├── dbnet/
+│   ├── trocr/
+│
+├── evaluation/
+│   ├── rubrics/
+│   └── answer_keys/
+│
+├── outputs/
+│
+├── requirements.txt
+└── main.py
