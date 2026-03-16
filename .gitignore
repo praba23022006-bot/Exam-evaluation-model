@@ -1,7 +1,14 @@
+# Ignore virtualenv and Python cache
 venv/
 __pycache__/
+
+# Ignore dataset artifacts
 *.zip
+
+# Ignore ML model weights & checkpoints
 *.pt
 *.safetensors
 models/
+
+# Ignore platform binaries
 *.dll
