@@ -1,1 +1,0 @@
-TAMIL_TO_CLASS = {v: k for k, v in CLASS_TO_TAMIL.items()}
